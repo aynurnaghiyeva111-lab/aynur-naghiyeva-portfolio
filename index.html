@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090a12">
+  <meta name="description" content="Aynur Naghiyeva — Curious Mind. Endless Possibilities. Explore her personal world.">
+  <title>Aynur Naghiyeva — Curious Mind. Endless Possibilities.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/game.css">
+  <script src="js/game.js" defer></script>
+</head>
+<body>
+  <main class="game-shell" id="game-shell" data-state="title">
+    <canvas class="world-canvas" id="world-canvas" aria-label="A woodland path with a player, golden coins, a START point, and a FINISH point."></canvas>
+    <div class="world-vignette" aria-hidden="true"></div>
+    <div class="world-grain" aria-hidden="true"></div>
+
+    <a class="skip-link" href="#game-title">Skip game intro</a>
+
+    <section class="start-screen" id="start-screen" aria-labelledby="game-title">
+      <header class="entry-header">
+        <a class="entry-brand" href="index.html" aria-label="Aynur Naghiyeva home"><span class="entry-brand-mark" aria-hidden="true">✳</span> AYNUR NAGHIYEVA</a>
+        <nav class="entry-navigation" aria-label="Portfolio pages">
+          <a href="index.html" aria-current="page">Home</a>
+          <a href="about.html">About Me</a>
+          <a href="projects.html">My Projects</a>
+        </nav>
+      </header>
+
+      <div class="formula-field" aria-hidden="true">
+        <span class="formula formula-one">∫<sub>0</sub><sup>∞</sup> e<sup>−x²</sup> dx = √π / 2</span>
+        <span class="formula formula-two">F = ma</span>
+        <span class="formula formula-three">a² + b² = c²</span>
+        <span class="formula formula-four">∑ n = n(n + 1) / 2</span>
+        <i class="hero-star star-one"></i><i class="hero-star star-two"></i><i class="hero-star star-three"></i>
+      </div>
+
+      <div class="start-card">
+        <div class="hero-copy">
+          <p class="game-overline"><span class="overline-mark" aria-hidden="true">✳</span> FIRST-YEAR MATHEMATICS · ADA UNIVERSITY</p>
+          <h1 id="game-title">Aynur<br><span>Naghiyeva.</span></h1>
+          <p class="game-intro">Curious Mind. Endless Possibilities.</p>
+          <p class="hero-description">I’m a first-year Mathematics student at ADA University, interested in mathematics, physics, technology, and learning how ideas become practical solutions.</p>
+          <p class="atlas-story" id="atlas-story">Follow the woodland trail, collect as many golden coins as you can, and reach FINISH. No keys, puzzles, or extra tasks—just a little adventure.</p>
+          <div class="hero-actions">
+            <a class="hero-link hero-link-outline" href="about.html">ABOUT ME <span aria-hidden="true">↗</span></a>
+            <a class="hero-link hero-link-outline" href="projects.html">MY PROJECTS <span aria-hidden="true">↗</span></a>
+            <button class="start-button hero-link-game" id="start-button" type="button">
+              <span>PLAY COIN TRAIL</span><span class="button-arrow" aria-hidden="true">↗</span>
+            </button>
+          </div>
+          <p class="start-footnote">COLLECT GOLD COINS · REACH FINISH</p>
+          <div class="start-instructions" aria-label="Adventure instructions">
+            <div class="instruction-row">
+              <span class="instruction-icon" aria-hidden="true">↑</span>
+              <span><strong>MOVE</strong><small>W A S D, arrow keys, or touch pad</small></span>
+            </div>
+            <div class="instruction-row">
+              <span class="instruction-icon instruction-coin" aria-hidden="true">◉</span>
+              <span><strong>COLLECT</strong><small>Walk over the golden coins</small></span>
+            </div>
+            <div class="instruction-row">
+              <span class="instruction-icon" aria-hidden="true">◎</span>
+              <span><strong>FINISH</strong><small>Follow the trail to the glowing finish gate</small></span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="portrait-card" aria-label="Profile photo">
+          <div class="portrait-frame">
+            <img class="portrait-image" src="images/profile/aynur-naghiyeva.jpeg" alt="Portrait of Aynur Naghiyeva">
+            <span class="portrait-index">PROFILE / 01</span>
+            <span class="portrait-coordinate">ADA UNIVERSITY</span>
+          </div>
+          <p class="portrait-caption"><span>THE PERSON BEHIND THE QUESTIONS</span><span class="caption-line"></span></p>
+        </aside>
+      </div>
+      <div class="start-coordinate" aria-hidden="true">CURIOUS BY NATURE <span>·</span> ALWAYS LEARNING</div>
+      <footer class="entry-footer">
+        <span>ADA UNIVERSITY · MATHEMATICS STUDENT</span>
+        <span>© <span data-current-year>2026</span> AYNUR NAGHIYEVA</span>
+      </footer>
+    </section>
+
+    <section class="game-hud" id="game-hud" aria-label="Coin Trail game interface" hidden>
+      <header class="hud-top">
+        <div class="hud-brand">
+          <span class="hud-emblem" aria-hidden="true">✳</span>
+          <span><strong id="hud-world-name">COIN TRAIL</strong><small id="hud-world-subtitle">FOLLOW THE WOODLAND PATH</small></span>
+        </div>
+        <div class="mission-status" aria-live="polite" hidden>
+          <span class="mission-label">RESTORE THE LOST MAP</span>
+          <span class="fragment-count"><b id="fragment-count">0</b><span> / 3 FRAGMENTS</span></span>
+          <span class="progress-track"><span class="progress-fill" id="progress-fill"></span></span>
+          <span class="objective-copy" id="objective-copy">Find the map fragments and open the portal.</span>
+        </div>
+        <div class="mission-status portfolio-status" id="portfolio-status" aria-live="polite" hidden>
+          <span class="mission-label">EXPLORE MY WORLD</span>
+          <span class="world-status-title"><span id="xp-counter">0 XP</span><span id="level-progress">0 / 5 LEVELS</span></span>
+          <span class="level-progress-track"><span id="level-progress-fill"></span></span>
+          <span class="objective-copy" id="portfolio-objective-copy"></span>
+          <span class="world-status-subtitle" id="badge-status" hidden>✦ WORLD EXPLORER BADGE UNLOCKED</span>
+        </div>
+        <div class="coin-status" aria-live="polite" aria-label="Collected golden coins">
+          <span class="mission-label">GOLD COINS</span>
+          <span class="coin-counter">
+            <span class="coin-counter-icon" aria-hidden="true">◉</span>
+            <span id="coin-count">0 / 10</span>
+          </span>
+        </div>
+        <div class="hud-controls">
+          <button class="hud-restart-button" id="game-restart-button" type="button">RESTART</button>
+          <button class="hud-button" id="sound-button" type="button" aria-pressed="false" aria-label="Turn sound on" hidden>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 10v4h3l4 3V7l-4 3H4Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M15 9a5 5 0 0 1 0 6m2.5-8.5a8.5 8.5 0 0 1 0 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            <span class="control-tooltip">SOUND OFF</span>
+          </button>
+          <button class="hud-button world-return-button" id="return-world-button" type="button" aria-label="Return to the Lost Map" hidden>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20V10.5L12 4l8 6.5V20h-6v-6h-4v6H4Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M8 10h8" stroke="currentColor" stroke-width="1.4"/></svg>
+            <span class="control-tooltip">RETURN TO THE LOST MAP</span>
+          </button>
+          <button class="hud-button" id="pause-button" type="button" aria-label="Pause game" hidden>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h4v14H7zM14 5h4v14h-4z"/></svg>
+            <span class="control-tooltip">PAUSE</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="hud-map" aria-label="Area map">
+        <canvas id="minimap" width="160" height="100" aria-label="Minimap showing your position, remaining coins, start, and finish"></canvas>
+        <div class="map-legend" aria-label="Map legend">
+          <span><i class="legend-dot legend-you" aria-hidden="true"></i>YOU / START</span>
+          <span><i class="legend-dot legend-next" aria-hidden="true"></i>FINISH</span>
+          <span><i class="legend-dot legend-collectible" aria-hidden="true"></i><b id="map-legend-third">COINS</b></span>
+        </div>
+        <span class="map-caption" id="map-caption">COIN TRAIL</span>
+      </div>
+
+      <div class="interaction-prompt" id="interaction-prompt" role="status" hidden>
+        <span class="prompt-key" id="prompt-key">E</span>
+        <span id="prompt-copy">INTERACT</span>
+      </div>
+
+      <div class="mission-toast" id="mission-toast" role="status" aria-live="polite" hidden>
+        <span class="toast-symbol" aria-hidden="true">✳</span>
+        <span id="toast-copy"></span>
+      </div>
+
+      <div class="touch-controls" id="touch-controls" aria-label="Touch movement controls">
+        <div class="dpad" aria-label="Move explorer">
+          <button type="button" data-direction="up" aria-label="Move up"><span aria-hidden="true">▲</span></button>
+          <button type="button" data-direction="left" aria-label="Move left"><span aria-hidden="true">◀</span></button>
+          <button type="button" data-direction="down" aria-label="Move down"><span aria-hidden="true">▼</span></button>
+          <button type="button" data-direction="right" aria-label="Move right"><span aria-hidden="true">▶</span></button>
+        </div>
+        <button class="touch-interact" id="touch-interact" type="button" aria-label="Interact with nearby object" hidden>
+          <span>E</span><small>ACT</small>
+        </button>
+      </div>
+
+      <div class="hud-bottom">
+        <span class="control-hint"><kbd>W A S D</kbd> <i>or</i> <kbd>↑ ↓ ← →</kbd> MOVE <span class="hint-divider">·</span> WALK OVER COINS</span>
+        <span class="world-coordinates" id="world-coordinates">COIN TRAIL</span>
+      </div>
+    </section>
+
+    <section class="game-overlay" id="pause-screen" role="dialog" aria-modal="true" aria-labelledby="pause-title" hidden>
+      <div class="overlay-card">
+        <p class="game-overline">TAKE YOUR TIME</p>
+        <h2 id="pause-title">PAUSED</h2>
+        <p id="pause-description">The map will wait.</p>
+        <button class="start-button overlay-button" id="resume-button" type="button"><span>RESUME ADVENTURE</span><span class="button-arrow" aria-hidden="true">→</span></button>
+        <button class="overlay-text-button" id="restart-button" type="button">RESTART GAME &amp; RESET SAVED XP</button>
+      </div>
+    </section>
+
+    <section class="world-transition" id="world-transition" aria-hidden="true" hidden>
+      <div class="transition-seal" aria-hidden="true">✳</div>
+      <p class="game-overline" id="transition-kicker">THE MAP REMEMBERS</p>
+      <h2 id="transition-title">THE WORLD OF<br>MY JOURNEY</h2>
+      <span class="transition-caption">A NEW CHAPTER OPENS</span>
+    </section>
+
+    <section class="portfolio-panel" id="portfolio-panel" role="dialog" aria-modal="true" aria-labelledby="destination-title" hidden>
+      <div class="journal-card" id="journal-card" data-layout="home">
+        <header class="journal-header">
+          <div>
+            <p class="journal-kicker" id="destination-kicker">A PLACE TO BEGIN</p>
+            <h2 id="destination-title">HOME</h2>
+          </div>
+          <button class="journal-close" id="close-destination" type="button" aria-label="Close destination details">×</button>
+        </header>
+        <div class="journal-content" id="destination-content"></div>
+        <footer class="journal-footer">
+          <span>THE ATLAS OF BECOMING</span>
+          <button class="journal-return" id="journal-return" type="button">BACK TO EXPLORATION <span aria-hidden="true">↗</span></button>
+        </footer>
+      </div>
+    </section>
+
+    <section class="game-overlay win-screen" id="win-screen" role="dialog" aria-modal="true" aria-labelledby="win-title" hidden>
+      <div class="overlay-card">
+        <p class="game-overline">THE TRAIL IS YOURS</p>
+        <h2 id="win-title">YOU MADE IT!</h2>
+        <p class="win-summary" id="win-summary">You collected 0 of 10 golden coins.</p>
+        <a class="start-button overlay-button portfolio-win-link" href="about.html"><span>EXPLORE MY PORTFOLIO</span><span class="button-arrow" aria-hidden="true">↗</span></a>
+        <button class="overlay-text-button win-restart-button" id="win-restart-button" type="button">PLAY AGAIN</button>
+      </div>
+    </section>
+
+    <p class="visually-hidden" id="game-announcer" aria-live="assertive" aria-atomic="true"></p>
+  </main>
+  <script src="js/script.js" defer></script>
+</body>
+</html>
